@@ -1,4 +1,4 @@
-import { StrictMode, useState } from "react";
+import { StrictMode, useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/syne";
 import "@fontsource-variable/outfit";
@@ -17,7 +17,7 @@ function PreviewGate() {
   const [error, setError] = useState("");
   const [checking, setChecking] = useState(false);
 
-  async function unlock(event: React.FormEvent<HTMLFormElement>) {
+  async function unlock(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (checking) return;
     setChecking(true);
